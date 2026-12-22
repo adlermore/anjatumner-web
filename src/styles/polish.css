@@ -1,0 +1,55 @@
+/* ------------------------------------------------------------------ pointer-only polish */
+@media (hover: hover) and (pointer: fine) {
+  .top nav a:hover,
+  .langs a:not([aria-current]):hover {
+    color: #fff;
+  }
+  .power:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .power[aria-pressed="true"]:hover {
+    background: #ffd067;
+  }
+  .get:hover {
+    background: var(--amber);
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+  }
+  .badge:active {
+    transform: scale(0.97);
+  }
+  .story button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+  .ucard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-2);
+  }
+  .ucard[data-reveal].in:hover {
+    transform: translateY(-5px);
+  }
+  .cards3:hover .ucard::before {
+    opacity: 1;
+  }
+  .ucard:hover .wm {
+    opacity: 0.13;
+    transform: scale(1.08) rotate(4deg);
+  }
+  .filters button:not([aria-pressed="true"]):hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .mini.lang a:not(.on):hover {
+    background: var(--line);
+    color: var(--ink);
+  }
+  .qa:hover {
+    border-color: var(--line-strong);
+  }
+  .foot nav a:hover {
+    color: var(--brand);
+  }
+}

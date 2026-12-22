@@ -1,0 +1,39 @@
+/* ------------------------------------------------------------------ reduced motion: keep fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .track,
+  .tier.pro::before,
+  .wire .dash,
+  .hub i,
+  .emblem i,
+  .eyebrow i,
+  .orb > span,
+  .mini.text i {
+    animation: none !important;
+  }
+  [data-reveal],
+  .sh .big > span,
+  .sh .line,
+  .sh .intro,
+  .sh.fin,
+  .stk > *,
+  .note,
+  .match,
+  .push,
+  .out,
+  .tilt {
+    transform: none !important;
+  }
+  .hero .note {
+    rotate: -2.5deg;
+  }
+}

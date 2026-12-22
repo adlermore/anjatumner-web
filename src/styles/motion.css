@@ -1,0 +1,184 @@
+/* ------------------------------------------------------------------ keyframes */
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes word {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes mark {
+  from {
+    background-size: 0% 100%;
+    color: #fff;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(4deg) scale(0.97);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 -12px;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pip {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 61, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px rgba(255, 194, 61, 0);
+  }
+}
+@keyframes bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes okflash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(53, 208, 143, 0);
+  }
+  25% {
+    box-shadow: 0 0 0 5px rgba(53, 208, 143, 0.4);
+    border-color: #35d08f;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes flick {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.35;
+  }
+  54% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dropin {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.15);
+  }
+}
+@keyframes flame {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.12) rotate(-5deg);
+  }
+  70% {
+    transform: scale(0.97) rotate(4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes aa {
+  0%,
+  55%,
+  100% {
+    opacity: 0.4;
+    color: var(--dim);
+  }
+  20%,
+  35% {
+    opacity: 1;
+    color: var(--brand);
+  }
+}
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.paused,
+.paused *,
+.paused *::before,
+.paused *::after {
+  animation-play-state: paused !important;
+}

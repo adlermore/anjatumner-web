@@ -1,0 +1,318 @@
+{
+  "Meta": {
+    "title": "Anjatumner — power, water and gas outages in Armenia",
+    "description": "Electricity, water and gas cut-offs across Armenia in one app. Add your address and get an alert before the outage starts."
+  },
+  "Common": {
+    "skip": "Skip to content",
+    "download": "Download",
+    "badgeAlt": "Download on the App Store",
+    "qr": "Scan with your iPhone",
+    "sticky": "Free on the App Store",
+    "theme": "Switch the lights on or off",
+    "language": "Language",
+    "close": "Close"
+  },
+  "Nav": {
+    "label": "Sections",
+    "features": "Features",
+    "alerts": "Alerts",
+    "pricing": "Pricing",
+    "faq": "FAQ"
+  },
+  "Utility": {
+    "el": "Electricity",
+    "wa": "Water",
+    "ga": "Gas"
+  },
+  "Status": {
+    "planned": "Planned",
+    "off": "Off now",
+    "on": "On",
+    "now": "Now"
+  },
+  "Hero": {
+    "eyebrow": "Outages across Armenia",
+    "lines": ["Power, water, gas.", "Know <mark>before</mark>", "it goes off."],
+    "lead": "Anjatumner shows electricity, water and gas cut-offs in one place, and checks your exact address.",
+    "facts": ["Free", "iPhone · iOS 15+", "No sign-up, no ads"],
+    "storyLabel": "Demo: what happens before a cut-off, when it starts and after",
+    "story": {
+      "plan": "Night before",
+      "off": "Goes off",
+      "back": "Back on"
+    },
+    "regions": [
+      "Yerevan",
+      "Shirak",
+      "Lori",
+      "Kotayk",
+      "Armavir",
+      "Ararat",
+      "Aragatsotn",
+      "Gegharkunik",
+      "Syunik",
+      "Tavush",
+      "Vayots Dzor"
+    ]
+  },
+  "Phone": {
+    "home": "Home",
+    "address": "Shengavit, 135 Arshakunyats Ave",
+    "now": "Right now: Home",
+    "summary": {
+      "plan": "1 planned",
+      "off": "1 outage",
+      "back": "No outages"
+    },
+    "electricity": {
+      "plan": "Starts tomorrow at 10:00",
+      "off": "Back around 12:00",
+      "back": "Working normally"
+    },
+    "ok": "Working normally",
+    "soon": "COMING UP",
+    "all": "Show all outages",
+    "upcoming": "Electricity cut-off · Mon 14 Dec",
+    "upcomingTime": "From 10:00 to 12:00",
+    "updated": "Updated",
+    "tabs": {
+      "home": "Home",
+      "outages": "Outages",
+      "settings": "Settings"
+    }
+  },
+  "Features": {
+    "big": "ONE PLACE",
+    "line": "Power, water and gas, <mark>together</mark>",
+    "intro": "No more checking three different websites. Current and planned cut-offs sit on one screen.",
+    "items": {
+      "el": {
+        "title": "Electricity",
+        "text": "Planned and emergency cut-offs by region, street and building.",
+        "source": "Electric Networks of Armenia"
+      },
+      "wa": {
+        "title": "Water",
+        "text": "Water supply interruptions with start and end times.",
+        "source": "Veolia Jur"
+      },
+      "ga": {
+        "title": "Gas",
+        "text": "Gas supply stoppages and repair works.",
+        "source": "Gazprom Armenia"
+      }
+    }
+  },
+  "Exact": {
+    "big": "EXACT",
+    "line": "We check <mark>your own building</mark>",
+    "intro": "Add your home, work or family address. The app compares every notice with your street and house number and shows what is off, why, and when it is expected back.",
+    "ticks": [
+      "Several addresses: home, work, parents",
+      "Matched by street and house number",
+      "Red when it is off now, amber when a cut-off is planned"
+    ],
+    "kind": "Electricity · Planned work",
+    "place": "Shengavit",
+    "when": "10:00 – 12:00",
+    "whenLabel": "Tomorrow, Monday",
+    "scanning": "Checking addresses…",
+    "inList": "Your building is on the list",
+    "addresses": [
+      "Bagratunyats Ave 12–18",
+      "Shiraki St 2–10",
+      "Arshakunyats Ave 292/A, 137",
+      "Arshakunyats Ave 135, 330",
+      "137/A private houses",
+      "Manandyan St 31"
+    ]
+  },
+  "List": {
+    "big": "ARMENIA",
+    "line": "Every outage <mark>in one list</mark>",
+    "intro": "Current and planned cut-offs in every region. Filter by type, search by street or district.",
+    "all": "All",
+    "none": "No outages",
+    "example": "This is an example. Real outages are in the app.",
+    "rows": [
+      {
+        "place": "Shengavit",
+        "address": "Arshakunyats Ave 135, 330"
+      },
+      {
+        "place": "Arabkir",
+        "address": "Komitas Ave 1–15"
+      },
+      {
+        "place": "Kentron",
+        "address": "72 Dzorapi St"
+      },
+      {
+        "place": "Nor Nork",
+        "address": "Gai Ave 12–20"
+      },
+      {
+        "place": "Gyumri",
+        "address": "Shirakatsi St 40–68"
+      },
+      {
+        "place": "Vanadzor",
+        "address": "Tigran Mets Ave 20–34"
+      }
+    ]
+  },
+  "Extras": {
+    "languages": {
+      "title": "3 languages",
+      "text": "Armenian, Russian, English"
+    },
+    "dark": {
+      "title": "Dark mode",
+      "text": "Easy on the eyes at night"
+    },
+    "text": {
+      "title": "Larger text",
+      "text": "Text size can be increased",
+      "sample": "Aa"
+    },
+    "account": {
+      "title": "No account",
+      "text": "We never ask for these",
+      "fields": ["name", "email", "phone"]
+    }
+  },
+  "Alerts": {
+    "big": "ON TIME",
+    "line": "An alert <mark>before the cut-off</mark>",
+    "intro": "Turn on alerts and the app warns you three times.",
+    "steps": {
+      "plan": {
+        "heading": "The evening before",
+        "title": "Power cut tomorrow",
+        "body": "Home · from 10:00 to 12:00. Planned work."
+      },
+      "off": {
+        "heading": "The moment it starts",
+        "title": "The power is off",
+        "body": "Home · 135 Arshakunyats Ave. Back around 12:00."
+      },
+      "back": {
+        "heading": "When it is back",
+        "title": "The power is back",
+        "body": "Home · supply has been restored."
+      }
+    }
+  },
+  "Pricing": {
+    "big": "PRICING",
+    "line": "Viewing is <mark>free</mark>",
+    "free": {
+      "title": "Free",
+      "text": "Everything except alerts.",
+      "ticks": [
+        "Current and planned cut-offs",
+        "Checks for your addresses",
+        "Search and filters",
+        "3 languages, light and dark themes"
+      ]
+    },
+    "pro": {
+      "title": "Alerts",
+      "text": "A subscription inside the app."
+    },
+    "periods": {
+      "m1": "1 month",
+      "m6": "6 months",
+      "m12": "1 year"
+    },
+    "perMonth": "≈ {price} / mo",
+    "best": "Best value",
+    "fine": "Prices are for the Armenian App Store and may differ in other countries. The subscription renews automatically. You can cancel at any time in your App Store settings."
+  },
+  "Sources": {
+    "big": "SOURCES",
+    "line": "Only <mark>public notices</mark>",
+    "intro": "The information comes from the public notices of the utilities. The app checks them regularly.",
+    "match": "Matched to your address",
+    "you": "Your phone",
+    "note": "Anjatumner is an independent app and is not affiliated with these companies. If a utility does not publish a cut-off, the app cannot show it."
+  },
+  "Faq": {
+    "big": "FAQ",
+    "line": "Common questions",
+    "items": {
+      "alerts": {
+        "q": "I don't get alerts",
+        "a": "Check that alerts are on in the app's Settings and allowed in your phone's settings. Make sure your saved address has the right settlement, street and house number. Alerts need an active subscription."
+      },
+      "cancel": {
+        "q": "How do I cancel the subscription?",
+        "a": "Open your App Store subscriptions. The subscription stays active until the end of the paid period."
+      },
+      "data": {
+        "q": "What data do you collect?",
+        "a": "There are no accounts: we never ask for your name, email or phone number. We keep only what is needed to send you alerts, and we do not sell your data."
+      },
+      "wrong": {
+        "q": "I see a wrong or missing outage",
+        "a": "Write to <email>support@anjatumner.am</email>. Tell us your address and, if you can, attach a screenshot. We usually answer within two working days."
+      }
+    },
+    "ask": "Didn't find an answer?",
+    "write": "Write to support"
+  },
+  "Final": {
+    "title": "Know about the next outage <mark>before</mark> it starts"
+  },
+  "Footer": {
+    "label": "Help and legal",
+    "support": "Support",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "note": "Anjatumner is an independent app and is not affiliated with any utility or government body. App Store is a trademark of Apple Inc."
+  },
+  "Support": {
+    "title": "Write to support",
+    "text": "Fill in the form and a ready email will open in your mail app. We usually answer within two working days.",
+    "hint": "This site stores nothing: the form only opens your mail app.",
+    "topic": {
+      "label": "Topic",
+      "placeholder": "Choose a topic",
+      "options": {
+        "wrong": "Wrong outage",
+        "missing": "Missing outage",
+        "alerts": "Alerts",
+        "subscription": "Subscription",
+        "other": "Something else"
+      }
+    },
+    "address": {
+      "label": "Address (optional)",
+      "placeholder": "City, street, house number"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "What happened?"
+    },
+    "errors": {
+      "topic": "Choose a topic",
+      "required": "Write a message",
+      "min": "Add a few more details (at least {min} characters)",
+      "max": "The message is too long (up to {max} characters)",
+      "address": "The address is too long (up to {max} characters)"
+    },
+    "submit": "Prepare email",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "toast": {
+      "ready": "Your email is ready. Send it from your mail app.",
+      "copyFailed": "Could not copy. The address is {email}"
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "This page does not exist.",
+    "back": "Back to home"
+  }
+}

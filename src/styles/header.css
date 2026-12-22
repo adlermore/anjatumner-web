@@ -1,0 +1,158 @@
+/* ------------------------------------------------------------------ header */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 45;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.top {
+  position: fixed;
+  z-index: 40;
+  inset: 12px 0 auto 0;
+  pointer-events: none;
+  animation: drop 0.8s var(--ease-out) both;
+}
+.bar {
+  pointer-events: auto;
+  width: min(1200px, 100% - 24px);
+  margin-inline: auto;
+  height: 60px;
+  padding: 0 10px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  color: #fff;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.top.solid .bar {
+  background: rgba(6, 35, 31, 0.8);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font: 800 19px/1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.brand svg {
+  width: 34px;
+  height: 34px;
+}
+.brand i {
+  color: var(--amber);
+  font-style: normal;
+}
+.top nav {
+  position: relative;
+  display: flex;
+  margin-left: 22px;
+}
+.top nav a {
+  position: relative;
+  text-decoration: none;
+  font: 600 14.5px/1 var(--font-sans);
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+.top nav a.on {
+  color: #fff;
+}
+.tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.langs {
+  display: flex;
+  padding: 3px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.langs a {
+  text-decoration: none;
+  font: 700 12.5px/1 var(--font-sans);
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.langs a[aria-current] {
+  background: #fff;
+  color: #0b3b34;
+}
+.power {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+.power[aria-pressed="true"] {
+  background: var(--amber);
+  color: #10302b;
+  box-shadow: 0 0 24px rgba(255, 194, 61, 0.45);
+}
+.get {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 13px;
+  background: #fff;
+  color: #06231f;
+  font: 700 14px/1 var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease;
+}
+.power:active,
+.get:active,
+.badge:active,
+.story button:active,
+.filters button:active,
+.seg button:active,
+.switch:active {
+  transform: scale(0.97);
+}
+
+/* The active-section pill is one shared element that motion moves between the links. */
+.top nav a {
+  isolation: isolate;
+}
+.nav-pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+}

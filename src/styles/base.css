@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------------ base
+   Class names in these files must not repeat a Tailwind utility (ring, sticky,
+   hidden …): utilities sit in a later layer and would silently win.
+   Fixed page chrome (header, progress bar, download bar) stays below z-index 50,
+   the level shadcn overlays use, so dialogs and menus always cover it. */
+::selection {
+  background: var(--amber);
+  color: #10302b;
+}
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.ic {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  flex: none;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.wrap {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  background: var(--amber);
+  color: #10302b;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s var(--ease-out);
+}
+.skip:focus {
+  top: 16px;
+}
+.theming *,
+.theming *::before,
+.theming *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+mark {
+  color: #10302b;
+  background: linear-gradient(var(--amber), var(--amber)) no-repeat 0 50% / 100% 100%;
+  padding: 0.02em 0.26em 0.08em;
+  margin: 0 -0.04em;
+  border-radius: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: 700 12px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.chip.plan {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+.chip.ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.chip.now,
+.chip.off {
+  background: var(--red-bg);
+  color: var(--red);
+}
+.tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
