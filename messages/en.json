@@ -18,7 +18,8 @@
     "features": "Features",
     "alerts": "Alerts",
     "pricing": "Pricing",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "outages": "Map"
   },
   "Utility": {
     "el": "Electricity",
@@ -160,7 +161,8 @@
         "place": "Vanadzor",
         "address": "Tigran Mets Ave 20–34"
       }
-    ]
+    ],
+    "map": "Open the outage map"
   },
   "Extras": {
     "languages": {
@@ -228,7 +230,7 @@
     },
     "perMonth": "≈ {price} / mo",
     "best": "Best value",
-    "fine": "Prices are for the Armenian App Store and may differ in other countries. The subscription renews automatically. You can cancel at any time in your App Store settings."
+    "fine": "Prices are for the Armenian App Store as of December 2026. They may differ in other countries, and the App Store shows the exact price. The subscription renews automatically. You can cancel at any time in your App Store settings."
   },
   "Sources": {
     "big": "SOURCES",
@@ -265,7 +267,177 @@
   "Final": {
     "title": "Know about the next outage <mark>before</mark> it starts"
   },
+  "Regions": {
+    "armenia": "Armenia",
+    "yerevan": "Yerevan",
+    "kentron": "Kentron",
+    "arabkir": "Arabkir",
+    "ajapnyak": "Ajapnyak",
+    "avan": "Avan",
+    "davtashen": "Davtashen",
+    "erebuni": "Erebuni",
+    "kanakerZeytun": "Kanaker-Zeytun",
+    "malatiaSebastia": "Malatia-Sebastia",
+    "norkMarash": "Nork-Marash",
+    "norNork": "Nor Nork",
+    "nubarashen": "Nubarashen",
+    "shengavit": "Shengavit",
+    "aragatsotn": "Aragatsotn",
+    "ararat": "Ararat",
+    "armavir": "Armavir",
+    "gegharkunik": "Gegharkunik",
+    "kotayk": "Kotayk",
+    "lori": "Lori",
+    "shirak": "Shirak",
+    "syunik": "Syunik",
+    "tavush": "Tavush",
+    "vayotsDzor": "Vayots Dzor"
+  },
+  "Live": {
+    "meta": {
+      "title": "Power, water and gas outages in Armenia today: map and list",
+      "description": "Emergency and planned cut-offs of electricity, water and gas across Armenia, on a map and in a list by district, street and building. Updated every few minutes.",
+      "placeTitle": "{place}: power, water and gas outages today",
+      "placeDescription": "Emergency and planned cut-offs of electricity, water and gas in {place}: streets, buildings and times, from the companies' public notices."
+    },
+    "line": "Power, water and gas outages <mark>today</mark>",
+    "placeLine": "<mark>{place}</mark>: power, water and gas outages today",
+    "intro": "Tap a province or a district: the map zooms in and shows the streets with outages.",
+    "updated": "Updated at {time}",
+    "yerevanTime": "Yerevan time",
+    "demo": "Example data",
+    "demoNote": "This is example data. The live list is not connected yet.",
+    "stats": {
+      "emergency": "Emergency",
+      "working": "Planned work",
+      "planned": "Scheduled",
+      "now": "now",
+      "ahead": "in the coming days"
+    },
+    "view": {
+      "label": "List of outages",
+      "now": "Now",
+      "planned": "Planned"
+    },
+    "utilities": "Service",
+    "all": "All",
+    "search": "Street, district or town",
+    "clearSearch": "Clear the search",
+    "scope": {
+      "all": "All of Armenia",
+      "pick": "District or province",
+      "clear": "Show all of Armenia"
+    },
+    "days": {
+      "label": "Day",
+      "any": "Any day",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "later": "Later"
+    },
+    "groups": {
+      "emergency": "Emergency cut-offs",
+      "working": "Planned work under way",
+      "overdue": "Should be back"
+    },
+    "kind": {
+      "emergency": "Emergency",
+      "planned": "Planned"
+    },
+    "timing": {
+      "overdue": "Should be back"
+    },
+    "time": {
+      "until": "until {time}",
+      "since": "from {time}",
+      "left": "{duration} left",
+      "startsIn": "in {duration}",
+      "untilRepair": "until the repair is done",
+      "overdueSince": "Expected back by {time} · may already be on",
+      "hours": "{n} h",
+      "minutes": "{n} min"
+    },
+    "count": "{n, plural, one {# outage} other {# outages}}",
+    "affects": "{n, plural, one {Affects # household} other {Affects # households}}",
+    "empty": {
+      "now": "No cut-offs right now.",
+      "planned": "No planned cut-offs this week.",
+      "search": "Nothing matches your search.",
+      "reset": "Show everything"
+    },
+    "stale": "{utility}: information may be out of date.",
+    "unavailable": {
+      "title": "We could not load the outages",
+      "text": "The list is not available right now. Please try again in a few minutes. The app shows the same list.",
+      "retry": "Try again"
+    },
+    "map": {
+      "zoom": "Show Yerevan's districts",
+      "allYerevan": "All of Yerevan",
+      "emergency": "Emergency",
+      "planned": "Planned",
+      "unplaced": "No district in the notice: {n}",
+      "credit": "Map data: © OpenStreetMap contributors",
+      "place": "{place}: {emergency} emergency, {planned} planned",
+      "hintCountry": "Select a province to see its outages",
+      "hintCity": "Select a district to see its outages",
+      "emergencyCount": "{n} emergency",
+      "plannedCount": "{n} planned",
+      "none": "No outages in the list",
+      "open": "Click to open",
+      "back": "Back to all of Armenia",
+      "lake": "Sevan",
+      "toList": "Show the list",
+      "week": "next 7 days",
+      "hintStreets": "Streets with outages are in colour. Tap a street or a sign.",
+      "streets": "Street map with outages",
+      "loading": "Loading streets…",
+      "noStreets": "The street map did not open. The addresses are in the list.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "whole": "Show the whole place",
+      "wheelCtrl": "Hold Ctrl and scroll to zoom the map",
+      "wheelCmd": "Hold ⌘ and scroll to zoom the map",
+      "twoFingers": "Use two fingers to move the map",
+      "several": "{n, plural, one {# outage} other {# outages}} close together — tap to zoom in",
+      "onMap": "{n} of {m} on the map",
+      "onMapNote": "The map could not find the other addresses. They are in the list.",
+      "streetsOf": "{m, plural, one {{n} of # street on the map} other {{n} of # streets on the map}}",
+      "wholePlace": "The whole town or village is affected",
+      "details": "Details",
+      "letGo": "Back to the map of the place",
+      "backTo": "Back: {place}",
+      "tiles": "Map: Protomaps, © OpenStreetMap contributors",
+      "notOnMap": "The map could not find these addresses. Showing {place}."
+    },
+    "detail": {
+      "when": "When",
+      "addresses": "Addresses",
+      "source": "Source",
+      "open": "Open the original notice",
+      "copy": "Copy",
+      "copied": "Addresses copied",
+      "gone": "This outage is no longer listed",
+      "goneText": "It has most likely ended.",
+      "sourceNote": "Addresses are shown in Armenian, exactly as the companies publish them.",
+      "check": "The app checks your own building and sends an alert before a cut-off.",
+      "onMap": "Show on the map"
+    },
+    "sources": {
+      "el": "Electric Networks of Armenia",
+      "wa": "Veolia Jur",
+      "ga": "Gazprom Armenia"
+    },
+    "about": {
+      "title": "Where the data comes from",
+      "text": "We read the public notices of Electric Networks of Armenia, Veolia Jur and Gazprom Armenia and put them in one list. The companies publish streets and buildings in words, not as points on a map. We look these streets up on the OpenStreetMap map; an address the map cannot find stays in the list. To check your own building, use the app.",
+      "notices": "The company's notices",
+      "places": "Outages by district",
+      "provinces": "Provinces"
+    }
+  },
   "Footer": {
+    "map": "Outage map",
     "label": "Help and legal",
     "support": "Support",
     "privacy": "Privacy Policy",

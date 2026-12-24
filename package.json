@@ -8,7 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "predev": "node scripts/copy-map-worker.mjs",
+    "prebuild": "node scripts/copy-map-worker.mjs",
+    "map:streets": "node scripts/make-streets.mjs",
+    "map:basemap": "node scripts/make-basemap.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -16,9 +20,11 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.95.0",
+    "maplibre-gl": "^6.23.1",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "next-intl": "^4.17.4",
+    "pmtiles": "^4.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.94.0",
@@ -28,15 +34,18 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "pbf": "^5.2.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vt-pbf": "^3.1.3"
   }
 }

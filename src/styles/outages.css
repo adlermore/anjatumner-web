@@ -1,0 +1,2425 @@
+/* ------------------------------------------------------------------ outage pages
+   /outages: the big map on the right stays on screen; the masthead and the
+   list on the left scroll past it. On one column the map comes first.
+   The map card is dark in both themes, like the hero of the landing. */
+
+.ox,
+.od,
+.pp {
+  /* Emergencies on a dark surface; the light surfaces use --red. */
+  --o-red: #ff6b5c;
+}
+.tile.el {
+  --u: var(--el);
+}
+.tile.wa {
+  --u: var(--wa);
+}
+.tile.ga {
+  --u: var(--ga);
+}
+
+/* ------------------------------------------------------------ layout */
+/* This page uses the width of the screen, and the map gets the larger share. */
+.ox-grid.wrap {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(1560px, 100% - 64px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  /* The map spans both rows; the second one takes whatever it needs. */
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(24px, 2.8vw, 48px);
+  align-items: start;
+}
+.top.wide .bar {
+  width: min(1600px, 100% - 24px);
+}
+/* The dark band behind the masthead runs to both edges of the screen. */
+.ox-band {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: stretch;
+  position: relative;
+  z-index: 0;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  background: var(--deep);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+.ox-head {
+  grid-area: 1 / 1 / 2 / 2;
+  position: relative;
+  z-index: 1;
+  padding: 100px 0 32px;
+  color: #fff;
+}
+/* The map starts where it sticks, so it never moves while the list scrolls. */
+.ox-map {
+  grid-area: 1 / 2 / 3 / 3;
+  position: sticky;
+  top: 84px;
+  z-index: 2;
+  margin: 84px 0 36px;
+  /* "Show on the map" scrolls here: the card stops under the floating header. */
+  scroll-margin-top: 84px;
+}
+.ox-body {
+  grid-area: 2 / 1 / 3 / 2;
+  min-width: 0;
+  padding: 22px 0 84px;
+  /* Scrolled to, it stops under the floating header. */
+  scroll-margin-top: 62px;
+}
+
+/* ------------------------------------------------------------ masthead */
+.eyebrow.is-sample {
+  background: rgba(255, 194, 61, 0.14);
+  border-color: rgba(255, 194, 61, 0.42);
+  color: #ffe4a3;
+}
+.ox-title {
+  margin: 20px 0 0;
+  font: 800 clamp(28px, 3.2vw, 46px) / 1.13 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  animation: up 0.8s var(--ease-out) 0.1s both;
+}
+:lang(hy) .ox-title {
+  font-size: clamp(26px, 2.9vw, 41px);
+  letter-spacing: -0.01em;
+}
+.ox-intro {
+  margin: 14px 0 0;
+  max-width: 34em;
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.72);
+  text-wrap: pretty;
+  animation: up 0.8s var(--ease-out) 0.18s both;
+}
+.ox-stats {
+  container: stats / inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+  animation: up 0.8s var(--ease-out) 0.26s both;
+}
+.ox-stat {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 16px 16px 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.ox-stat:active {
+  transform: scale(0.97);
+}
+.ox-stat b {
+  font: 800 clamp(30px, 3vw, 42px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ox-stat span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  font: 700 14px/1.25 var(--font-sans);
+}
+.ox-stat span i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.ox-stat small {
+  padding-left: 17px;
+  font: 600 12.5px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.58);
+}
+.ox-stat[data-tone="red"] {
+  --c: var(--o-red);
+}
+.ox-stat[data-tone="amber"] {
+  --c: var(--amber);
+}
+.ox-stat[data-tone="plain"] span i {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--amber);
+}
+.ox-stat[data-zero] b {
+  color: rgba(255, 255, 255, 0.5);
+}
+.ox-stat[data-tone="red"]:not([data-zero]) b {
+  color: #ffb3a9;
+}
+.ox-stat[data-tone="red"]:not([data-zero]) span i {
+  animation: o-ping 2.4s ease-out infinite;
+}
+/* Three narrow tiles: the dot goes, the number carries the colour. */
+@container stats (max-width: 470px) {
+  .ox-stat {
+    padding: 12px 10px 11px;
+    border-radius: 18px;
+  }
+  .ox-stat b {
+    font-size: 28px;
+  }
+  .ox-stat span {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .ox-stat span i,
+  .ox-stat small {
+    display: none;
+  }
+  .ox-stat[data-tone="amber"]:not([data-zero]) b {
+    color: var(--amber);
+  }
+}
+
+/* ------------------------------------------------------------ map card */
+.omap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* As tall as the screen allows, and no taller than the drawing needs. */
+  aspect-ratio: 1 / 1.1;
+  min-height: 440px;
+  max-height: calc(100svh - 100px);
+  padding: 18px 18px 14px;
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  background: radial-gradient(120% 86% at 50% 42%, #0c3f37 0%, var(--night) 64%);
+  box-shadow:
+    0 34px 70px -32px rgba(2, 12, 10, 0.8),
+    0 2px 6px rgba(2, 12, 10, 0.25);
+  animation: up 0.9s var(--ease-out) 0.15s both;
+}
+/* A faint dotted grid, strongest behind the country. */
+.omap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(72% 58% at 50% 46%, #000, transparent);
+  mask-image: radial-gradient(72% 58% at 50% 46%, #000, transparent);
+}
+.omap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.omap-head p {
+  display: grid;
+  gap: 3px;
+  margin: 0 auto 0 0;
+  min-width: 0;
+}
+.omap-head p b {
+  font: 800 22px/1.1 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.omap-head p span {
+  font: 600 13px/1.25 var(--font-sans);
+  color: rgba(255, 255, 255, 0.66);
+}
+.omap-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 700 13px/1 var(--font-sans);
+  transition:
+    background-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.omap-back:active {
+  transform: scale(0.97);
+}
+.omap-back svg {
+  width: 15px;
+  height: 15px;
+}
+/* What the two colours mean, where the eye starts. */
+.omap-legend {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.omap-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.92);
+  font: 700 12.5px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.omap-legend .ic {
+  font-size: 13px;
+}
+.omap-legend .r .ic {
+  color: var(--o-red);
+}
+.omap-legend .a .ic {
+  color: var(--amber);
+}
+
+/* The drawing keeps its proportions inside whatever room the card has. */
+.omap-area {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  /* The drawing may run to the card's edges; its top and bottom fade out. */
+  box-sizing: content-box;
+  overflow: hidden;
+  margin-inline: -18px;
+  padding-inline: 18px;
+  -webkit-mask-image: linear-gradient(#0000, #000 22px, #000 calc(100% - 22px), #0000);
+  mask-image: linear-gradient(#0000, #000 22px, #000 calc(100% - 22px), #0000);
+}
+/* Without a list the map steps back and says so: it must not look calm. */
+.omap-off {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 194, 61, 0.4);
+  background: rgba(3, 16, 14, 0.9);
+  color: #ffe4a3;
+  font: 700 14px/1.3 var(--font-sans);
+  text-align: center;
+}
+.omap[data-off] .omap-box {
+  opacity: 0.4;
+  filter: saturate(0.4);
+}
+.omap[data-off] .omap-hint {
+  visibility: hidden;
+}
+.omap-box {
+  position: relative;
+  container: omap / inline-size;
+  width: min(100cqw, 100cqh * 0.9892);
+  aspect-ratio: 1070 / 1081.66;
+}
+.omap-box > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.omap-halo {
+  fill: none;
+  stroke: rgba(63, 209, 180, 0.34);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.omap[data-level="yerevan"] .omap-halo {
+  opacity: 0;
+}
+.omap-shape {
+  fill: rgba(63, 209, 180, 0.08);
+  stroke: rgba(138, 232, 210, 0.32);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition:
+    fill 0.25s ease,
+    stroke 0.25s ease;
+}
+.omap-provinces .omap-shape {
+  animation: o-fade 0.7s ease both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+.omap-shape[data-tone="amber"] {
+  fill: rgba(255, 194, 61, 0.17);
+  stroke: rgba(255, 210, 122, 0.5);
+}
+.omap-shape[data-tone="red"] {
+  fill: rgba(255, 107, 92, 0.22);
+  stroke: rgba(255, 160, 149, 0.6);
+}
+.omap-shape[data-lit] {
+  fill: rgba(63, 209, 180, 0.22);
+  stroke: rgba(138, 232, 210, 0.8);
+}
+.omap-shape[data-lit][data-tone="amber"] {
+  fill: rgba(255, 194, 61, 0.32);
+  stroke: #ffd27a;
+}
+.omap-shape[data-lit][data-tone="red"] {
+  fill: rgba(255, 107, 92, 0.38);
+  stroke: #ffb3a9;
+}
+.omap-shape[data-on] {
+  fill: rgba(63, 209, 180, 0.4);
+  stroke: #b8f5e6;
+  stroke-width: 2px;
+}
+.omap-shape[data-on][data-tone="amber"] {
+  fill: rgba(255, 194, 61, 0.44);
+  stroke: #ffe4a3;
+}
+.omap-shape[data-on][data-tone="red"] {
+  fill: rgba(255, 107, 92, 0.5);
+  stroke: #ffd2cc;
+}
+.omap-lake {
+  fill: rgba(72, 148, 236, 0.3);
+  stroke: rgba(130, 184, 250, 0.5);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+/* The dotted line from the city to its enlarged picture. */
+.omap-lead {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.3px;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.omap[data-open] .omap-lead {
+  opacity: 0;
+}
+/* With a province open the others step back, as they do behind the city. */
+.omap[data-open] .omap-provinces .omap-shape:not([data-on]) {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.14);
+}
+.omap[data-open] .omap-provinces .omap-shape:not([data-on])[data-lit] {
+  fill: rgba(255, 255, 255, 0.07);
+}
+/* Yerevan's districts appear when the map has moved in to the city. */
+.omap-districts {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.omap[data-level="yerevan"] .omap-districts {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.45s ease 0.4s;
+}
+.omap[data-level="yerevan"] .omap-provinces .omap-shape,
+.omap[data-level="yerevan"] .omap-provinces .omap-shape[data-tone] {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.14);
+}
+.omap[data-level="yerevan"] .omap-provinces .omap-shape[data-lit] {
+  fill: rgba(255, 255, 255, 0.07);
+}
+.omap-city {
+  fill: none;
+  stroke: rgba(184, 245, 230, 0.8);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* The numbers on the map. */
+.omap-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.omap-pin {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  color: #fff;
+  text-decoration: none;
+  animation: o-pin 0.5s var(--spring) both;
+  animation-delay: calc(0.3s + var(--i) * 35ms);
+}
+.omap[data-level="yerevan"] .omap-pin {
+  animation-delay: calc(0.55s + var(--i) * 30ms);
+}
+.omap-pin[data-on],
+.omap-pin[data-lit] {
+  z-index: 2;
+}
+/* A place with nothing to report is a quiet dot. */
+.omap-pin > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+}
+/* Emergencies in red, planned work in amber: on the map, in the corner
+   picture and in the list of places. */
+.omap-n {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border-radius: 999px;
+  font: 800 12px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.omap-n b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+}
+.omap-n .ic {
+  display: none;
+  font-size: 10px;
+  opacity: 0.82;
+}
+.omap-n .r {
+  background: var(--o-red);
+  color: #3a0c07;
+}
+.omap-n .a {
+  background: var(--amber);
+  color: #3d2a00;
+}
+.omap-pin .omap-n {
+  box-shadow:
+    0 0 0 2px rgba(4, 24, 21, 0.9),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.omap-pin[data-tone="red"] .omap-n {
+  animation: o-alarm 2.2s ease-out infinite;
+}
+.omap-pin.city > i,
+.omap-pin.city .omap-n {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+.omap-name {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 5px;
+  border-radius: 7px;
+  font: 700 11px/1.15 var(--font-sans);
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow:
+    0 1px 2px rgba(2, 12, 10, 0.9),
+    0 0 8px rgba(2, 12, 10, 0.9);
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+/* Where the name would land on a neighbour, it goes above the number. */
+.omap-pin[data-up] .omap-name {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.omap-pin[data-on] .omap-name,
+.omap-pin[data-lit] .omap-name {
+  background: rgba(2, 12, 10, 0.82);
+  color: #fff;
+}
+/* The districts sit close: a name of two words takes two lines. */
+.omap[data-level="yerevan"] .omap-name {
+  width: min-content;
+  white-space: normal;
+  text-align: center;
+}
+.omap-water {
+  position: absolute;
+  translate: -50% -50%;
+  font: italic 700 11px/1 var(--font-sans);
+  letter-spacing: 0.05em;
+  color: rgba(182, 216, 255, 0.82);
+  text-shadow: 0 1px 3px rgba(2, 12, 10, 0.85);
+  animation: o-fade 0.6s ease 0.6s both;
+}
+/* On the big map the numbers carry the sign of their kind. */
+@container omap (min-width: 540px) {
+  .omap-pin .omap-n {
+    font-size: 13.5px;
+  }
+  .omap-pin .omap-n b {
+    gap: 4px;
+    min-width: 28px;
+    height: 27px;
+    padding: 0 8px;
+  }
+  .omap-pin .omap-n .ic {
+    display: block;
+    font-size: 11px;
+  }
+  .omap-pin > i {
+    width: 8px;
+    height: 8px;
+  }
+  .omap-name {
+    top: calc(100% + 5px);
+    font-size: 12.5px;
+  }
+  .omap-pin[data-up] .omap-name {
+    bottom: calc(100% + 5px);
+  }
+}
+/* On a smaller map the districts sit too close for every name: only the one
+   in hand is named. */
+@container omap (max-width: 619px) {
+  .omap[data-level="yerevan"] .omap-pin:not([data-on], [data-lit]) .omap-name {
+    opacity: 0;
+  }
+}
+@container omap (max-width: 519px) {
+  .omap-water {
+    display: none;
+  }
+}
+@container omap (max-width: 419px) {
+  .omap-pin:not([data-on], [data-lit]) .omap-name {
+    opacity: 0;
+  }
+}
+
+/* The card that follows the pointer: the place's numbers in words. */
+.omap-tip {
+  --tx: -50%;
+  --ty: calc(-100% - 24px);
+  position: absolute;
+  z-index: 5;
+  translate: var(--tx) var(--ty);
+  display: grid;
+  gap: 5px;
+  width: max-content;
+  max-width: 250px;
+  padding: 11px 13px 10px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(3, 16, 14, 0.95);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+  animation: o-fade 0.16s ease both;
+}
+.omap-tip[data-side="start"] {
+  --tx: -26px;
+}
+.omap-tip[data-side="end"] {
+  --tx: calc(-100% + 26px);
+}
+.omap-tip[data-below] {
+  --ty: 24px;
+}
+.omap-tip > b {
+  font: 800 15px/1.2 var(--font-display);
+}
+.omap-tip .k {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  font: 700 13px/1.3 var(--font-sans);
+}
+.omap-tip .k i {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-style: normal;
+}
+.omap-tip .k .r {
+  color: #ffb3a9;
+}
+.omap-tip .k .a {
+  color: #ffd27a;
+}
+.omap-tip .u {
+  font: 600 12.5px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.7);
+}
+.omap-tip small {
+  margin-top: 2px;
+  font: 600 11.5px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.5);
+}
+@media (hover: none) {
+  .omap-tip {
+    display: none;
+  }
+}
+
+/* What sits on the map's bottom edge: the other scale in the corner (the city
+   from the country, the country from any place), and the outage in hand. */
+.omap-dock {
+  --box: min(100cqw, 98.92cqh);
+  position: absolute;
+  z-index: 4;
+  /* On the drawing of the country: the corner of the drawing, not of its room. */
+  left: calc(18px + (100cqw - var(--box)) / 2 + var(--box) * 0.015);
+  right: 28px;
+  bottom: calc((100cqh - var(--box) / 0.9892) / 2 + var(--box) * 0.015);
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+.omap[data-open] .omap-dock {
+  left: 28px;
+  bottom: 30px;
+}
+.omap-dock > * {
+  pointer-events: auto;
+}
+.omap-corner {
+  position: relative;
+  flex: none;
+  width: calc(var(--box) * 0.32);
+  aspect-ratio: 1;
+  border-radius: 13%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(3, 18, 16, 0.76);
+  box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform-origin: 0 100%;
+  animation: o-pin 0.55s var(--spring) 0.5s both;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.omap-corner[data-far] {
+  width: clamp(88px, 20cqw, 132px);
+  background: rgba(3, 18, 16, 0.9);
+}
+.omap-corner[data-lit] {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(9, 40, 35, 0.88);
+}
+.omap-corner > button {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.omap-corner > svg {
+  position: absolute;
+  left: 9%;
+  top: 7%;
+  width: 82%;
+  height: 67%;
+  overflow: visible;
+  /* A finger gets the whole picture; a mouse on the big map gets each shape. */
+  pointer-events: none;
+}
+.omap-corner > p {
+  position: absolute;
+  inset: auto 0 7% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 7%;
+  font: 700 12.5px/1.2 var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.omap-corner > p b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.omap-corner > p svg:not(.ic) {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+.omap-corner .omap-n {
+  font-size: 11px;
+}
+.omap-corner .omap-n b {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+}
+.omap-corner[data-far] > p {
+  gap: 4px;
+  font-size: 11.5px;
+}
+@container (max-width: 519px) {
+  .omap-corner > p {
+    gap: 4px;
+    font-size: 10.5px;
+  }
+  .omap-corner .omap-n {
+    display: none;
+  }
+  .omap-corner > p svg:not(.ic) {
+    width: 12px;
+    height: 12px;
+  }
+  /* A small map has room for one of the two: the outage in hand wins. */
+  .omap-dock:has(.omap-card) .omap-corner {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ the street map
+   It lies over the drawing and appears when the drawing has zoomed in. */
+.omap-streets {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+.omap[data-streets] .omap-streets {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s ease;
+}
+.gmap,
+.gmap-canvas {
+  position: absolute;
+  inset: 0;
+}
+.gmap-canvas {
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The few rules of the map library's own stylesheet that this map needs. */
+.gmap .maplibregl-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  outline: none;
+}
+.gmap .maplibregl-canvas:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: -4px;
+}
+.gmap .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.gmap .maplibregl-canvas-container.maplibregl-interactive:active {
+  cursor: grabbing;
+}
+.gmap .maplibregl-canvas-container.maplibregl-touch-zoom-rotate,
+.gmap .maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas {
+  touch-action: pan-x pan-y;
+}
+.gmap .maplibregl-canvas-container.maplibregl-touch-drag-pan,
+.gmap .maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas {
+  touch-action: pinch-zoom;
+}
+.gmap .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+.gmap
+  .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan
+  .maplibregl-canvas {
+  touch-action: none;
+}
+.gmap .maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures,
+.gmap
+  .maplibregl-canvas-container.maplibregl-touch-drag-pan.maplibregl-cooperative-gestures
+  .maplibregl-canvas {
+  touch-action: pan-x pan-y;
+}
+.gmap .maplibregl-control-container {
+  display: none;
+}
+/* "Use two fingers": said when the page was scrolled over the map. */
+.gmap .maplibregl-cooperative-gesture-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 16, 14, 0.66);
+  color: #fff;
+  font: 700 15px/1.35 var(--font-sans);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease 0.9s;
+}
+.gmap .maplibregl-cooperative-gesture-screen.maplibregl-show {
+  opacity: 1;
+  transition: opacity 0.08s ease;
+}
+.gmap .maplibregl-mobile-message {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .gmap .maplibregl-desktop-message {
+    display: none;
+  }
+  .gmap .maplibregl-mobile-message {
+    display: block;
+  }
+}
+
+.gmap-zoom {
+  position: absolute;
+  z-index: 3;
+  top: 34px;
+  right: 28px;
+  display: grid;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(3, 16, 14, 0.9);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.8);
+}
+.gmap-zoom button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.gmap-zoom button + button {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gmap-zoom button:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+.gmap-zoom svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* One sign per outage; outages too close to tell apart share one. A sign
+   stands above its spot on a short stem, so the street under it stays in view. */
+.gmap-signs {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gsign {
+  --c: var(--amber);
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% calc(-100% - 9px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: 50% calc(100% + 9px);
+  animation: o-pin 0.4s var(--spring) both;
+}
+.gsign::before,
+.gsign::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--c);
+  pointer-events: none;
+}
+.gsign::before {
+  top: 100%;
+  width: 2px;
+  height: 7px;
+}
+.gsign::after {
+  top: calc(100% + 5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(4, 24, 21, 0.9);
+}
+.gsign[data-tone="red"] {
+  --c: var(--o-red);
+}
+.gsign:hover,
+.gsign[data-on],
+.gsign[data-lit] {
+  z-index: 2;
+}
+.gsign .tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 24%, #041815);
+  box-shadow:
+    0 0 0 2px rgba(4, 24, 21, 0.9),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+  font-size: 16px;
+  transition:
+    scale 0.18s var(--ease-out),
+    background-color 0.2s ease;
+}
+.gsign[data-tone="red"]:not([data-on]) .tile {
+  animation: o-alarm 2.4s ease-out infinite;
+}
+.gsign[data-on] .tile,
+.gsign[data-lit] .tile {
+  scale: 1.16;
+  border-color: #fff;
+  background: color-mix(in srgb, var(--c) 62%, #041815);
+}
+.gsign.many .omap-n {
+  font-size: 13px;
+  box-shadow:
+    0 0 0 2px rgba(4, 24, 21, 0.9),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+.gsign.many .omap-n b {
+  gap: 4px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+}
+.gsign.many .omap-n .ic {
+  display: block;
+  font-size: 11px;
+}
+.gsign-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 11px);
+  translate: -50% 4px;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 236px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(3, 16, 14, 0.96);
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.85);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    translate 0.16s var(--ease-out),
+    visibility 0s linear 0.16s;
+}
+.gsign-tip b {
+  font: 800 13.5px/1.25 var(--font-display);
+}
+.gsign-tip small {
+  font: 600 12px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Until the street map is drawn, the drawing says that more is coming. */
+.omap-wait {
+  position: absolute;
+  z-index: 3;
+  top: 34px;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 56px);
+  margin: 0;
+  padding: 8px 15px 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(3, 16, 14, 0.92);
+  font: 700 12.5px/1.3 var(--font-sans);
+  /* A map that comes at once needs no notice. */
+  animation: o-fade 0.3s ease 0.45s both;
+}
+.omap-wait::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: o-turn 0.8s linear infinite;
+}
+.omap-wait[data-failed] {
+  border-color: rgba(255, 194, 61, 0.4);
+  color: #ffe4a3;
+}
+.omap-wait[data-failed]::before {
+  display: none;
+}
+
+/* The outage the map shows closely: what it is, and the way to all of it. */
+.omap-card {
+  --c: var(--amber);
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 440px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 11px;
+  padding: 11px 9px 11px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  background: rgba(3, 16, 14, 0.95);
+  box-shadow:
+    inset 3px 0 0 var(--c),
+    0 18px 40px -16px rgba(0, 0, 0, 0.85);
+  animation: o-rise 0.32s var(--ease-out) both;
+}
+.omap-card[data-tone="red"] {
+  --c: var(--o-red);
+}
+.omap-card .tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  font-size: 18px;
+  color: #fff;
+  background: color-mix(in srgb, var(--c) 26%, #06231f);
+}
+.omap-card p {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+.omap-card p b {
+  overflow: hidden;
+  font: 800 14.5px/1.25 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.omap-card p span {
+  font: 600 12.5px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.78);
+}
+.omap-card p small {
+  font: 600 11.5px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.52);
+}
+.omap-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 9px 0 13px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--amber);
+  color: #2e2000;
+  font: 800 13px/1 var(--font-display);
+  white-space: nowrap;
+  transition: transform 0.16s var(--ease-out);
+}
+.omap-more:active {
+  transform: scale(0.97);
+}
+.omap-more .ic {
+  rotate: -90deg;
+  font-size: 13px;
+}
+.omap-x {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: rgba(255, 255, 255, 0.66);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.omap-x svg {
+  width: 17px;
+  height: 17px;
+}
+@container (max-width: 519px) {
+  .omap-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .omap-more {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-content: center;
+  }
+  .omap-x {
+    grid-area: 1 / 3;
+  }
+}
+
+.omap-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 18px;
+  font: 600 12px/1.3 var(--font-sans);
+  color: rgba(255, 255, 255, 0.62);
+}
+.omap-foot [title] {
+  cursor: help;
+}
+.omap-credit {
+  display: inline-flex;
+  gap: 10px;
+  margin-left: auto;
+}
+.omap-foot a {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+/* The way down to the list, where the list is below the map. */
+.omap-go {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 14px 8px 16px;
+  border-radius: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: 600 14px/1.25 var(--font-sans);
+  text-align: left;
+  transition: transform 0.16s var(--ease-out);
+}
+.omap-go:active {
+  transform: scale(0.98);
+}
+.omap-go span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.omap-go span b {
+  color: #fff;
+  font: 700 15px/1.2 var(--font-display);
+}
+.omap-go span small {
+  font: 600 13px/1.2 var(--font-sans);
+  color: rgba(255, 255, 255, 0.66);
+}
+.omap-go > b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font: 700 14px/1 var(--font-display);
+}
+.omap-go svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ------------------------------------------------------------ the list's controls */
+.ox-bar {
+  position: sticky;
+  top: 80px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+.ox-bar .seg {
+  flex: 1 1 240px;
+}
+.ox-bar .filters {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ox-bar .filters::-webkit-scrollbar,
+.ox-days::-webkit-scrollbar {
+  display: none;
+}
+.ox-bar .filters button {
+  flex: none;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+.ox-bar .filters b {
+  font: 800 12px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.62;
+}
+.ox-find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+/* Where: the chosen place, and every place by name behind it. */
+.ox-where {
+  flex: 0 1 auto;
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  height: 50px;
+  border-radius: 17px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.ox-where[data-on] {
+  border-color: color-mix(in srgb, var(--brand) 60%, transparent);
+  background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+}
+.ox-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 0 12px 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--ink);
+  font: 700 15px/1.2 var(--font-display);
+}
+.ox-place > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ox-place > .ic:first-child {
+  font-size: 17px;
+  color: var(--brand);
+}
+.ox-place > .ic:last-child {
+  font-size: 17px;
+  color: var(--dim);
+  transition: rotate 0.2s var(--ease-out);
+}
+.ox-place[data-popup-open] > .ic:last-child {
+  rotate: 180deg;
+}
+.ox-where-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0 16px 16px 0;
+  background: none;
+  color: var(--dim);
+}
+.ox-where-x svg {
+  width: 16px;
+  height: 16px;
+}
+/* The places by name. */
+.pp-at {
+  z-index: 45;
+}
+.pp {
+  width: min(540px, 100vw - 24px);
+  max-height: min(660px, var(--available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  color: var(--ink);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.16s ease,
+    scale 0.16s var(--ease-out);
+}
+.pp[data-starting-style],
+.pp[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+.pp h3 {
+  margin: 14px 10px 6px;
+  font: 800 11.5px/1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.pp ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px 4px;
+  margin: 0;
+  padding: 0;
+}
+.pp a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--ink);
+  font: 600 14.5px/1.2 var(--font-sans);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.pp a > span:first-child {
+  flex: 1;
+  min-width: 0;
+  padding-block: 6px;
+}
+.pp-top a {
+  font-weight: 700;
+}
+.pp a[aria-current] {
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+.pp .omap-n {
+  font-size: 11.5px;
+}
+.pp .omap-n b {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+}
+.pp .omap-n .ic {
+  display: block;
+  font-size: 9.5px;
+}
+.ox-search {
+  flex: 1 1 230px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 9px 0 16px;
+  border-radius: 17px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  cursor: text;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.ox-search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.ox-search > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+}
+.ox-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  /* 16px: iPhones zoom the page on anything smaller. */
+  font: 600 16px/1.2 var(--font-sans);
+}
+.ox-search input::placeholder {
+  color: var(--dim);
+  opacity: 0.85;
+}
+.ox-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.ox-search button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.ox-search button svg {
+  width: 16px;
+  height: 16px;
+}
+.ox-days {
+  flex: 1 1 100%;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ox-days button {
+  flex: none;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--dim);
+  font: 700 13.5px/1 var(--font-sans);
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.16s var(--ease-out);
+}
+.ox-days button:active {
+  transform: scale(0.97);
+}
+.ox-days button[aria-pressed="true"] {
+  background: var(--amber-bg);
+  border-color: color-mix(in srgb, var(--amber) 70%, transparent);
+  color: var(--amber-ink);
+}
+.ox-stale {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  font: 600 14px/1.35 var(--font-sans);
+}
+
+/* ------------------------------------------------------------ the list */
+.ox-group {
+  margin-top: 24px;
+}
+.ox-group[data-tone="red"] {
+  --c: var(--red);
+}
+.ox-group[data-tone="amber"] {
+  --c: var(--amber);
+}
+.ox-group[data-tone="calm"] {
+  --c: var(--ok-ink);
+}
+.ox-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 12px;
+  font: 800 17px/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.ox-group h2 i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.ox-group[data-tone="red"] h2 i {
+  animation: o-ping 2.4s ease-out infinite;
+}
+.ox-group h2 span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--dim);
+  font: 800 12.5px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.ox-group ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.ox-group li {
+  animation: o-rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.oc {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+  padding: 16px 12px 16px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  transition:
+    transform 0.18s var(--ease-out),
+    border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+/* The kind again at the edge of the card. */
+.oc::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--c);
+}
+.oc[data-kind="emergency"] {
+  --c: var(--red);
+}
+.oc[data-kind="planned"] {
+  --c: var(--amber);
+}
+.oc[data-timing="overdue"] {
+  --c: var(--ok-ink);
+}
+.oc:active {
+  transform: scale(0.985);
+}
+.oc .tile,
+.od .tile,
+.ox-sources .tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  font-size: 21px;
+  color: var(--u);
+  background: color-mix(in srgb, var(--u) 15%, var(--surface));
+}
+.oc-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.oc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+.oc-top b {
+  font: 700 16.5px/1.25 var(--font-display);
+  letter-spacing: -0.005em;
+}
+.chip .ic {
+  font-size: 12px;
+}
+.oc-time {
+  font: 600 14.5px/1.35 var(--font-sans);
+}
+.oc-meter {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+.oc-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(6px, var(--p) * 100%);
+  border-radius: inherit;
+  background: var(--c, var(--brand));
+  transition: width 0.6s var(--ease-out);
+}
+.oc-addr {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font: 500 14px/1.45 var(--font-sans);
+  color: var(--dim);
+}
+.oc-addr em {
+  margin-right: 7px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--ink);
+}
+.oc-addr u {
+  margin-left: 7px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font: 700 12px/1.5 var(--font-sans);
+  text-decoration: none;
+}
+.oc-foot {
+  font: 600 12.5px/1.3 var(--font-sans);
+  color: var(--dim);
+}
+.oc-go {
+  align-self: center;
+  rotate: -90deg;
+  font-size: 18px;
+  color: var(--dim);
+  opacity: 0.45;
+  transition:
+    translate 0.2s var(--ease-out),
+    opacity 0.2s ease;
+}
+
+.ox-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 46px 24px;
+  border-radius: 26px;
+  border: 1px dashed var(--line-strong);
+  text-align: center;
+  animation: o-rise 0.5s var(--ease-out) both;
+}
+.ox-empty > span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  font-size: 26px;
+}
+.ox-empty.bad > span {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+.ox-empty.none > span {
+  background: var(--line);
+  color: var(--dim);
+}
+.ox-empty > span svg:not(.ic) {
+  width: 24px;
+  height: 24px;
+}
+.ox-empty b {
+  font: 800 19px/1.3 var(--font-display);
+}
+.ox-empty p {
+  margin: 0;
+  max-width: 30em;
+  font-size: 15px;
+  color: var(--dim);
+}
+.ox-empty button {
+  height: 44px;
+  margin-top: 6px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: 700 15px/1 var(--font-display);
+  transition:
+    transform 0.16s var(--ease-out),
+    opacity 0.2s ease;
+}
+.ox-empty button:active {
+  transform: scale(0.97);
+}
+.ox-empty button:disabled {
+  opacity: 0.6;
+}
+.ox-eg {
+  margin: 18px 4px 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ox-stat:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .omap-back:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .omap-corner:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(9, 40, 35, 0.88);
+  }
+  /* On the big map a mouse can pick one shape of the corner picture. */
+  @container (min-width: 520px) {
+    .omap-corner .omap-shape {
+      pointer-events: auto;
+    }
+  }
+  .gmap-zoom button:hover,
+  .omap-x:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #fff;
+  }
+  .gsign:hover .tile {
+    scale: 1.16;
+    border-color: #fff;
+  }
+  .gsign:hover .gsign-tip {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+    transition:
+      opacity 0.16s ease,
+      translate 0.16s var(--ease-out);
+  }
+  .od-map:hover {
+    border-color: var(--brand);
+  }
+  .omap-foot a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .ox-where-x:hover,
+  .ox-place:hover > .ic:last-child {
+    color: var(--ink);
+  }
+  .pp a:not([aria-current]):hover {
+    background: var(--bg-2);
+  }
+  .oc:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-2);
+  }
+  .oc:hover .oc-go {
+    translate: 3px 0;
+    opacity: 1;
+  }
+}
+
+/* The card of the outage that the pointer is on, or that is shown closely, on the street map. */
+.oc[data-lit] {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-2);
+}
+.oc[data-shown] {
+  border-color: var(--c);
+  box-shadow:
+    0 0 0 1px var(--c),
+    var(--shadow-2);
+}
+
+/* ------------------------------------------------------------ one outage (dialog) */
+.od-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px 56px 18px 22px;
+}
+.od-head .tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  font-size: 24px;
+}
+.od-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 9px;
+}
+.od section {
+  padding: 16px 22px 18px;
+  border-top: 1px solid var(--line);
+}
+.od h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font: 700 12px/1.2 var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.od h3 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -7px -8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--brand);
+  font: 700 13px/1 var(--font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.od h3 svg,
+.od-source a svg {
+  width: 14px;
+  height: 14px;
+}
+.od-in[data-kind="emergency"] {
+  --c: var(--red);
+}
+.od-in[data-kind="planned"] {
+  --c: var(--amber);
+}
+.od-when p,
+.od-source p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.od-when b {
+  font: 800 19px/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.od-when span,
+.od-source span {
+  font: 600 14.5px/1.4 var(--font-sans);
+  color: var(--dim);
+}
+.od-when .oc-meter {
+  margin-top: 12px;
+}
+.od-where ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.od-where li {
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: 600 15px/1.4 var(--font-sans);
+}
+.od-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.od-map {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 14.5px/1.2 var(--font-sans);
+  transition:
+    border-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+}
+.od-map:active {
+  transform: scale(0.98);
+}
+.od-map svg {
+  width: 18px;
+  height: 18px;
+  color: var(--brand);
+}
+.od-source b {
+  font: 700 16px/1.3 var(--font-display);
+}
+.od-source a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--brand);
+  font: 700 14.5px/1.2 var(--font-sans);
+  text-decoration: none;
+}
+.od-app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 14px 14px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 18px;
+  background: var(--deep);
+  color: #fff;
+  font: 600 14px/1.4 var(--font-sans);
+  text-decoration: none;
+}
+.od-app .ic:first-child {
+  font-size: 21px;
+  color: var(--amber);
+}
+.od-app .ic:last-child {
+  margin-left: auto;
+  rotate: -90deg;
+  font-size: 17px;
+  opacity: 0.6;
+}
+.od-gone {
+  display: grid;
+  gap: 8px;
+  padding: 28px 24px;
+}
+
+/* ------------------------------------------------------------ under the list */
+.ox-about {
+  padding-block: clamp(64px, 8vw, 110px);
+}
+.ox-about h2 {
+  margin: 0;
+  font: 800 clamp(25px, 3vw, 36px) / 1.16 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.ox-about-text p {
+  margin: 16px 0 0;
+  max-width: 44em;
+  font-size: 17px;
+  color: var(--dim);
+  text-wrap: pretty;
+}
+.ox-sources {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.ox-sources li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 14px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.ox-sources .tile {
+  grid-row: span 2;
+}
+.ox-sources b {
+  font: 700 16.5px/1.25 var(--font-display);
+}
+.ox-sources li > span:not(.tile) {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.ox-sources a {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+  color: var(--brand);
+  font: 700 14px/1.2 var(--font-sans);
+  text-decoration: none;
+}
+.ox-index {
+  margin-top: clamp(44px, 6vw, 72px);
+}
+.ox-index nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 48px;
+  margin-top: 22px;
+}
+.ox-index h3 {
+  margin: 0 0 12px;
+  font: 800 13px/1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.ox-index h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.ox-index ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.ox-index li a {
+  display: inline-flex;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font: 600 14.5px/1 var(--font-sans);
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ox-index li a:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
+  }
+  .ox-index h3 a:hover,
+  .ox-sources a:hover,
+  .od-source a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Armenian is not set in capitals by CSS: browsers turn «և» into the classical
+   «ԵՒ», which the reformed spelling does not use. */
+:lang(hy) :is(.pp h3, .od h3, .ox-index h3) {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------ the landing's way to the map */
+.to-map {
+  margin: 28px 0 0;
+}
+.to-map a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 18px 0 20px;
+  border-radius: 17px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: 700 16px/1 var(--font-display);
+  text-decoration: none;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease;
+}
+.to-map a:active {
+  transform: scale(0.97);
+}
+.to-map .ic:last-child {
+  rotate: -90deg;
+  opacity: 0.8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .to-map a:hover {
+    background: var(--brand-ink);
+  }
+  .dark .to-map a:hover {
+    background: var(--brand);
+    filter: brightness(1.08);
+  }
+}
+
+/* ------------------------------------------------------------ the header's link to the map */
+.top nav a.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+.top nav a.live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: ping 2.6s ease-out infinite;
+}
+
+/* ------------------------------------------------------------ motion */
+@keyframes o-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes o-pin {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes o-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes o-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes o-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 65%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+@keyframes o-alarm {
+  0% {
+    box-shadow:
+      0 0 0 2px rgba(4, 24, 21, 0.9),
+      0 6px 14px rgba(0, 0, 0, 0.45),
+      0 0 0 2px rgba(255, 107, 92, 0.75);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(4, 24, 21, 0.9),
+      0 6px 14px rgba(0, 0, 0, 0.45),
+      0 0 0 14px rgba(255, 107, 92, 0);
+  }
+}
+
+/* ------------------------------------------------------------ smaller screens */
+/* A low, wide screen: the list matters more than the sentence above it. */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .ox-head {
+    padding-top: 92px;
+  }
+  .ox-intro {
+    display: none;
+  }
+}
+@media (max-width: 999px) {
+  .ox-grid.wrap {
+    width: min(760px, 100% - 40px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+  /* On one column the map belongs to the masthead. */
+  .ox-band {
+    grid-area: 1 / 1 / 3 / -1;
+  }
+  .ox-head {
+    grid-area: 1 / 1;
+    padding: 100px 0 24px;
+  }
+  .ox-map {
+    grid-area: 2 / 1;
+    position: static;
+    margin: 0 0 28px;
+  }
+  .ox-body {
+    grid-area: 3 / 1;
+    padding-top: 22px;
+  }
+  .omap {
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+  }
+  .omap-area {
+    flex: none;
+    aspect-ratio: 1070 / 1082;
+    max-height: 600px;
+  }
+  /* The button under the map says where the list is. */
+  .omap-hint {
+    display: none;
+  }
+  .omap-go {
+    display: flex;
+  }
+  .ox-sources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ox-index nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .ox-grid.wrap {
+    width: calc(100% - 32px);
+  }
+  .ox-intro {
+    display: none;
+  }
+  .ox-stats {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .omap {
+    padding: 14px 14px 12px;
+    border-radius: 26px;
+  }
+  .omap-area {
+    margin-inline: -14px;
+    padding-inline: 14px;
+  }
+  .omap-head p b {
+    font-size: 19px;
+  }
+  .omap[data-open] .omap-dock {
+    left: 22px;
+    right: 22px;
+    bottom: 26px;
+  }
+  .omap-dock {
+    left: calc(14px + (100cqw - var(--box)) / 2 + var(--box) * 0.015);
+  }
+  .gmap-zoom {
+    top: 30px;
+    right: 22px;
+  }
+  .omap-legend li {
+    height: 27px;
+    padding: 0 9px 0 7px;
+    font-size: 11.5px;
+  }
+  .ox-bar {
+    top: 78px;
+    margin-inline: -6px;
+    padding: 6px;
+    border-radius: 22px;
+  }
+  .ox-bar .seg {
+    flex-basis: 100%;
+  }
+  .ox-where {
+    flex: 1 1 100%;
+  }
+  .ox-place {
+    flex: 1;
+  }
+  .ox-place > span {
+    flex: 1;
+    text-align: left;
+  }
+  .pp ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oc {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+  }
+  .oc-go {
+    display: none;
+  }
+  .od-head {
+    padding: 20px 52px 16px 18px;
+  }
+  .od section {
+    padding-inline: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-stat span i,
+  .ox-group h2 i,
+  .omap-n,
+  .omap-corner,
+  .omap-tip,
+  .omap-card,
+  .omap-wait,
+  .gsign,
+  .gsign .tile,
+  .top nav a.live i {
+    animation: none !important;
+  }
+  .omap-streets,
+  .omap[data-streets] .omap-streets,
+  .gsign-tip {
+    transition: none;
+  }
+  .oc,
+  .oc:hover,
+  .oc[data-lit] {
+    transform: none;
+  }
+}

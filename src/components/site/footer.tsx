@@ -18,6 +18,7 @@ export function Footer() {
           </span>
         </Link>
         <nav aria-label={t("label")}>
+          <Link href="/outages">{t("map")}</Link>
           <a href={legalUrl(locale, "support")}>{t("support")}</a>
           <a href={legalUrl(locale, "privacy")}>{t("privacy")}</a>
           <a href={legalUrl(locale, "terms")}>{t("terms")}</a>

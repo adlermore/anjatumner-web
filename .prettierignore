@@ -3,3 +3,7 @@ node_modules
 public
 package-lock.json
 next-env.d.ts
+
+# Map data and the file generated from it (node scripts/make-map.mjs).
+scripts/geo/
+src/lib/geo/armenia.ts

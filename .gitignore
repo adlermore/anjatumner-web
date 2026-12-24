@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# downloads the map scripts keep between runs
+/scripts/geo/.cache/
+
+# the map library's worker, copied from node_modules before dev and build
+/public/map/maplibre-gl-worker.mjs

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The map's files, and the map library's worker copied next to them.
+    "public/map/**",
   ]),
 ]);
 

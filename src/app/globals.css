@@ -11,6 +11,7 @@
 @import "../styles/sections.css" layer(components);
 @import "../styles/motion.css" layer(components);
 @import "../styles/polish.css" layer(components);
+@import "../styles/outages.css" layer(components);
 @import "../styles/responsive.css" layer(components);
 @import "../styles/reduced-motion.css" layer(components);
 

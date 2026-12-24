@@ -1,9 +1,11 @@
 import NextLink from "next/link";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 
+import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { ThemeSwitch } from "@/components/theme-toggle";
+import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { mark } from "@/lib/rich";
 import { LANGUAGES, localePath } from "@/lib/site";
@@ -20,6 +22,13 @@ export function Outages() {
       <div className="wrap split">
         <div>
           <SectionHeading big={t("big")} line={t.rich("line", mark)} intro={t("intro")} />
+          <Reveal as="p" className="to-map" index={2}>
+            <Link href="/outages">
+              <Icon name="pin" />
+              {t("map")}
+              <Icon name="chev" />
+            </Link>
+          </Reveal>
         </div>
         <OutageBoard />
       </div>
